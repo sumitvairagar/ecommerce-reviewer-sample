@@ -34,13 +34,6 @@ public class OrderService {
 
     @Transactional
     public Order createOrder(String idempotencyKey, String customerId, String sku, int quantity) {
-        // Idempotency check
-        Optional<Order> existing = orderRepository.findByIdempotencyKey(idempotencyKey);
-        if (existing.isPresent()) {
-            log.info("Duplicate order request, returning existing order for idempotencyKey={}", idempotencyKey);
-            return existing.get();
-        }
-
         // Reserve stock via inventory-service
         boolean reserved = inventoryClient.reserve(sku, quantity);
         if (!reserved) {
