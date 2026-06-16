@@ -65,6 +65,7 @@ public class OrderService {
     }
 
     public Optional<Order> getOrder(String id) {
+        log.info("Fetching order id={}", id);
         return orderRepository.findById(id);
     }
 
