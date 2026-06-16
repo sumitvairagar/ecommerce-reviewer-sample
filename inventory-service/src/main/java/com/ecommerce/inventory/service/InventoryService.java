@@ -44,15 +44,10 @@ public class InventoryService {
 
     @Transactional
     public void handleOrderCreated(String orderId, String sku, int quantity) {
-        if (processedEventRepository.existsById(orderId)) {
-            log.info("Order already processed, skipping orderId={}", orderId);
-            return;
-        }
         inventoryRepository.findById(sku).ifPresent(item -> {
             item.decrement(quantity);
             inventoryRepository.save(item);
         });
-        processedEventRepository.save(new ProcessedEvent(orderId));
         log.info("Processed OrderCreated event orderId={}, sku={}, quantity={}", orderId, sku, quantity);
     }
 }
