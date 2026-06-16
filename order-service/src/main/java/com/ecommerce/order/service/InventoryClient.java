@@ -21,10 +21,7 @@ public class InventoryClient {
     public InventoryClient(RestTemplateBuilder builder,
                            @Value("${inventory.service.url}") String inventoryServiceUrl) {
         this.inventoryServiceUrl = inventoryServiceUrl;
-        this.restTemplate = builder
-                .connectTimeout(Duration.ofSeconds(2))
-                .readTimeout(Duration.ofSeconds(5))
-                .build();
+        this.restTemplate = builder.build();
     }
 
     public boolean reserve(String sku, int quantity) {
