@@ -32,14 +32,10 @@ public class InventoryService {
     public boolean reserve(String sku, int quantity) {
         InventoryItem item = inventoryRepository.findById(sku)
                 .orElseThrow(() -> new SkuNotFoundException(sku));
-        boolean reserved = item.reserve(quantity);
-        if (reserved) {
-            inventoryRepository.save(item);
-            log.info("Reserved {} units of sku={}", quantity, sku);
-        } else {
-            log.warn("Insufficient stock for sku={}, requested={}, available={}", sku, quantity, item.getQuantity());
-        }
-        return reserved;
+        item.decrement(quantity);
+        inventoryRepository.save(item);
+        log.info("Reserved {} units of sku={}", quantity, sku);
+        return true;
     }
 
     @Transactional
