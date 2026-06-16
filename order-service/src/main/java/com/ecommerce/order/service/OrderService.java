@@ -52,14 +52,8 @@ public class OrderService {
         order = orderRepository.save(order);
         log.info("Order created orderId={}, customerId={}", order.getId(), customerId);
 
-        // Publish AFTER commit (Domain Rule #3)
-        final Order savedOrder = order;
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-            @Override
-            public void afterCommit() {
-                publishOrderCreated(savedOrder);
-            }
-        });
+        // Publish the order-created event
+        publishOrderCreated(order);
 
         return order;
     }
